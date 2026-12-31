@@ -1,0 +1,259 @@
+
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA COUNTDOWN 2027</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #102c55, #030711 70%);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.screen {
+  width: 100%;
+  padding: 20px;
+}
+
+.brand {
+  color: #42caff;
+  letter-spacing: 7px;
+  margin-bottom: 25px;
+  text-shadow: 0 0 20px #008cff;
+}
+
+h1 {
+  font-size: clamp(40px, 9vw, 90px);
+  margin: 10px 0;
+  text-shadow: 0 0 30px #008cff;
+}
+
+.subtitle {
+  color: #a9d7ff;
+  letter-spacing: 4px;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 35px 0;
+}
+
+.unit {
+  background: #0b1d38;
+  border: 1px solid #168bff;
+  border-radius: 15px;
+  padding: 18px;
+  min-width: 90px;
+  box-shadow: 0 0 20px #006aff55;
+}
+
+.number {
+  font-size: 45px;
+  font-weight: bold;
+}
+
+.label {
+  color: #65caff;
+  font-size: 11px;
+}
+
+button {
+  padding: 14px 25px;
+  margin: 8px;
+  background: #087cff;
+  border: 1px solid #55caff;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px #087cff88;
+}
+
+button:hover {
+  background: #159cff;
+}
+
+#finalScreen, #redirectScreen {
+  display: none;
+}
+
+#finalNumber {
+  font-size: clamp(130px, 35vw, 280px);
+  font-weight: bold;
+  text-shadow: 0 0 30px #008cff, 0 0 90px #008cff;
+  animation: pulse .7s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(.95); }
+  to { transform: scale(1.05); }
+}
+
+.footer {
+  position: fixed;
+  bottom: 20px;
+  color: #6886aa;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN COUNTDOWN -->
+<div class="screen" id="mainScreen">
+  <div class="brand">NOVA PRESENTS</div>
+  <h1>COUNTDOWN</h1>
+  <div class="subtitle">WELCOME TO 2027</div>
+
+  <div class="timer">
+    <div class="unit">
+      <div class="number" id="days">00</div>
+      <div class="label">DAYS</div>
+    </div>
+    <div class="unit">
+      <div class="number" id="hours">00</div>
+      <div class="label">HOURS</div>
+    </div>
+    <div class="unit">
+      <div class="number" id="minutes">00</div>
+      <div class="label">MINUTES</div>
+    </div>
+    <div class="unit">
+      <div class="number" id="seconds">00</div>
+      <div class="label">SECONDS</div>
+    </div>
+  </div>
+
+  <button onclick="startTest()">TEST FINAL 10 SEC</button>
+</div>
+
+<!-- FINAL 10 SECONDS -->
+<div class="screen" id="finalScreen">
+  <div class="brand">NOVA FINAL COUNTDOWN</div>
+  <div id="finalNumber">10</div>
+  <h1>GET READY!</h1>
+  <div class="subtitle">HAPPY NEW YEAR 2027</div>
+  <button onclick="backToCountdown()">BACK</button>
+</div>
+
+<!-- REDIRECT SCREEN -->
+<div class="screen" id="redirectScreen">
+  <div class="brand">NOVA PRESENTS</div>
+  <h1>HAPPY NEW YEAR!</h1>
+  <div class="subtitle">CONNECTING TO ICONSIAM LIVE</div>
+  <p>กำลังเปิดถ่ายทอดสดริมแม่น้ำเจ้าพระยา...</p>
+  <button onclick="openLive()">OPEN ICONSIAM LIVE</button>
+</div>
+
+<div class="footer">NOVA COUNTDOWN SYSTEM • 2027</div>
+
+<script>
+const target = new Date(
+  "2027-01-01T00:00:00+07:00"
+).getTime();
+
+const liveURL =
+  "https://www.youtube.com/@ICONSIAM/live";
+
+let testTimer = null;
+let testMode = false;
+let redirected = false;
+
+function show(id) {
+  document.getElementById("mainScreen").style.display = "none";
+  document.getElementById("finalScreen").style.display = "none";
+  document.getElementById("redirectScreen").style.display = "none";
+  document.getElementById(id).style.display = "block";
+}
+
+function openLive() {
+  window.location.href = liveURL;
+}
+
+function startTest() {
+  clearInterval(testTimer);
+  testMode = true;
+  show("finalScreen");
+
+  let count = 10;
+  document.getElementById("finalNumber").textContent = count;
+
+  testTimer = setInterval(() => {
+    count--;
+
+    if (count <= 0) {
+      clearInterval(testTimer);
+      show("redirectScreen");
+      return;
+    }
+
+    document.getElementById("finalNumber").textContent = count;
+  }, 1000);
+}
+
+function backToCountdown() {
+  clearInterval(testTimer);
+  testMode = false;
+  show("mainScreen");
+  update();
+}
+
+function update() {
+  if (testMode || redirected) return;
+
+  const remaining = target - Date.now();
+
+  if (remaining <= 0) {
+    redirected = true;
+    show("redirectScreen");
+    openLive();
+    return;
+  }
+
+  if (remaining <= 10000) {
+    show("finalScreen");
+    document.getElementById("finalNumber").textContent =
+      Math.ceil(remaining / 1000);
+    return;
+  }
+
+  show("mainScreen");
+
+  document.getElementById("days").textContent =
+    Math.floor(remaining / 86400000);
+
+  document.getElementById("hours").textContent =
+    String(Math.floor(remaining / 3600000) % 24).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(Math.floor(remaining / 60000) % 60).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(Math.floor(remaining / 1000) % 60).padStart(2, "0");
+}
+
+update();
+setInterval(update, 100);
+</script>
+
+</body>
+</html>
