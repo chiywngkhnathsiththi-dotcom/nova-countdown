@@ -8,251 +8,318 @@
 <title>NOVA COUNTDOWN 2027</title>
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle, #102c55, #030711 70%);
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+body{
+ margin:0;
+ min-height:100vh;
+ overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:#020817 url("bangkok-main.jpg") center/cover no-repeat fixed;
+ transition:background-image 1s ease;
 }
 
-.screen {
-  width: 100%;
-  padding: 20px;
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:linear-gradient(135deg,rgba(0,5,25,.35),rgba(0,0,20,.25));
+ z-index:0;
+ pointer-events:none;
 }
 
-.brand {
-  color: #42caff;
-  letter-spacing: 7px;
-  margin-bottom: 25px;
-  text-shadow: 0 0 20px #008cff;
+body.fireworks{
+ background-image:url("bangkok-fireworks.jpg");
 }
 
-h1 {
-  font-size: clamp(40px, 9vw, 90px);
-  margin: 10px 0;
-  text-shadow: 0 0 30px #008cff;
+.screen{
+ position:relative;
+ z-index:2;
+ width:min(760px,88%);
+ padding:22px 18px;
+ text-align:center;
+ border:1px solid rgba(0,200,255,.65);
+ border-radius:22px;
+ background:rgba(0,8,30,.38);
+ box-shadow:0 0 25px rgba(0,123,255,.65);
+ backdrop-filter:blur(3px);
+ animation:glow 3s infinite alternate;
 }
 
-.subtitle {
-  color: #a9d7ff;
-  letter-spacing: 4px;
+@keyframes glow{
+ from{box-shadow:0 0 18px #007bff}
+ to{box-shadow:0 0 38px #00d9ff}
 }
 
-.timer {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 35px 0;
+.brand{
+ font-size:clamp(35px,7vw,65px);
+ font-weight:900;
+ letter-spacing:5px;
+ color:white;
+ text-shadow:0 0 15px #00aaff,0 0 35px #006aff;
 }
 
-.unit {
-  background: #0b1d38;
-  border: 1px solid #168bff;
-  border-radius: 15px;
-  padding: 18px;
-  min-width: 90px;
-  box-shadow: 0 0 20px #006aff55;
+.subtitle{
+ color:#00eaff;
+ font-size:clamp(13px,2.5vw,20px);
+ letter-spacing:3px;
+ margin:8px 0 22px;
 }
 
-.number {
-  font-size: 45px;
-  font-weight: bold;
+.timer{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ max-width:680px;
+ margin:auto;
 }
 
-.label {
-  color: #65caff;
-  font-size: 11px;
+.unit{
+ padding:14px 5px;
+ border:1px solid rgba(0,200,255,.85);
+ border-radius:13px;
+ background:rgba(0,30,75,.48);
+ box-shadow:0 0 12px rgba(0,123,255,.7);
 }
 
-button {
-  padding: 14px 25px;
-  margin: 8px;
-  background: #087cff;
-  border: 1px solid #55caff;
-  border-radius: 10px;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 0 20px #087cff88;
+.number{
+ font-size:clamp(28px,6vw,55px);
+ font-weight:bold;
+ color:white;
+ text-shadow:0 0 15px #00bfff;
+ animation:numberGlow 1.5s infinite alternate;
+ font-variant-numeric:tabular-nums;
 }
 
-button:hover {
-  background: #159cff;
+@keyframes numberGlow{
+ from{text-shadow:0 0 8px #008cff}
+ to{text-shadow:0 0 25px #00eaff,0 0 40px #007bff}
 }
 
-#finalScreen, #redirectScreen {
-  display: none;
+.label{
+ color:#00eaff;
+ font-size:12px;
+ margin-top:7px;
+ letter-spacing:2px;
 }
 
-#finalNumber {
-  font-size: clamp(130px, 35vw, 280px);
-  font-weight: bold;
-  text-shadow: 0 0 30px #008cff, 0 0 90px #008cff;
-  animation: pulse .7s infinite alternate;
+.footer{
+ margin-top:20px;
+ color:#00eaff;
+ letter-spacing:2px;
+ font-size:12px;
 }
 
-@keyframes pulse {
-  from { transform: scale(.95); }
-  to { transform: scale(1.05); }
+button{
+ margin:10px 5px 0;
+ padding:11px 20px;
+ border:1px solid #00d9ff;
+ border-radius:10px;
+ background:rgba(0,60,120,.8);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 0 12px #008cff;
 }
 
-.footer {
-  position: fixed;
-  bottom: 20px;
-  color: #6886aa;
-  font-size: 10px;
-  letter-spacing: 3px;
+button:hover{
+ background:#0064b5;
+ box-shadow:0 0 25px #00eaff;
+}
+
+#finalScreen,#redirectScreen{display:none}
+
+#finalNumber{
+ font-size:clamp(100px,22vw,190px);
+ font-weight:900;
+ color:white;
+ text-shadow:0 0 30px #00c8ff,0 0 70px #006aff;
+ animation:finalPulse .7s infinite alternate;
+}
+
+@keyframes finalPulse{
+ from{transform:scale(.95);opacity:.8}
+ to{transform:scale(1.08);opacity:1}
+}
+
+.particle{
+ position:fixed;
+ z-index:1;
+ width:4px;
+ height:4px;
+ background:#00eaff;
+ border-radius:50%;
+ box-shadow:0 0 12px #00eaff;
+ pointer-events:none;
+ animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+ from{transform:translateY(110vh);opacity:0}
+ 15%{opacity:1}
+ to{transform:translateY(-10vh);opacity:0}
+}
+
+@media(max-width:550px){
+ .timer{grid-template-columns:repeat(2,1fr)}
+ .screen{width:94%;padding:20px 12px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- MAIN COUNTDOWN -->
-<div class="screen" id="mainScreen">
-  <div class="brand">NOVA PRESENTS</div>
-  <h1>COUNTDOWN</h1>
-  <div class="subtitle">WELCOME TO 2027</div>
+<div id="mainScreen" class="screen">
+ <div class="brand">NOVA</div>
+ <div class="subtitle">COUNTDOWN TO 2027</div>
 
-  <div class="timer">
-    <div class="unit">
-      <div class="number" id="days">00</div>
-      <div class="label">DAYS</div>
-    </div>
-    <div class="unit">
-      <div class="number" id="hours">00</div>
-      <div class="label">HOURS</div>
-    </div>
-    <div class="unit">
-      <div class="number" id="minutes">00</div>
-      <div class="label">MINUTES</div>
-    </div>
-    <div class="unit">
-      <div class="number" id="seconds">00</div>
-      <div class="label">SECONDS</div>
-    </div>
+ <div class="timer">
+  <div class="unit">
+   <div class="number" id="days">00</div>
+   <div class="label">DAYS</div>
   </div>
+  <div class="unit">
+   <div class="number" id="hours">00</div>
+   <div class="label">HOURS</div>
+  </div>
+  <div class="unit">
+   <div class="number" id="minutes">00</div>
+   <div class="label">MINUTES</div>
+  </div>
+  <div class="unit">
+   <div class="number" id="seconds">00</div>
+   <div class="label">SECONDS</div>
+  </div>
+ </div>
 
-  <button onclick="startTest()">TEST FINAL 10 SEC</button>
+ <div class="footer">✦ BANGKOK • CHAO PHRAYA • NEW YEAR ✦</div>
+ <button onclick="startTest()">TEST FINAL 10 SEC</button>
 </div>
 
-<!-- FINAL 10 SECONDS -->
-<div class="screen" id="finalScreen">
-  <div class="brand">NOVA FINAL COUNTDOWN</div>
-  <div id="finalNumber">10</div>
-  <h1>GET READY!</h1>
-  <div class="subtitle">HAPPY NEW YEAR 2027</div>
-  <button onclick="backToCountdown()">BACK</button>
+<div id="finalScreen" class="screen">
+ <div class="brand">NOVA</div>
+ <div class="subtitle">GET READY FOR 2027</div>
+ <div id="finalNumber">10</div>
+ <div class="subtitle">HAPPY NEW YEAR!</div>
+ <button onclick="backToCountdown()">BACK</button>
 </div>
 
-<!-- REDIRECT SCREEN -->
-<div class="screen" id="redirectScreen">
-  <div class="brand">NOVA PRESENTS</div>
-  <h1>HAPPY NEW YEAR!</h1>
-  <div class="subtitle">CONNECTING TO ICONSIAM LIVE</div>
-  <p>กำลังเปิดถ่ายทอดสดริมแม่น้ำเจ้าพระยา...</p>
-  <button onclick="openLive()">OPEN ICONSIAM LIVE</button>
+<div id="redirectScreen" class="screen">
+ <div class="brand">HAPPY NEW YEAR!</div>
+ <div class="subtitle">WELCOME TO 2027</div>
+ <h2>🎆 BANGKOK CELEBRATION 🎆</h2>
+ <button onclick="openLive()">OPEN ICONSIAM LIVE</button>
+ <button onclick="backToCountdown()">BACK</button>
 </div>
-
-<div class="footer">NOVA COUNTDOWN SYSTEM • 2027</div>
 
 <script>
-const target = new Date(
-  "2027-01-01T00:00:00+07:00"
-).getTime();
+const target =
+ new Date("2027-01-01T00:00:00+07:00").getTime();
 
-const liveURL =
-  "https://www.youtube.com/@ICONSIAM/live";
+const liveURL="https://www.youtube.com/@ICONSIAM/live";
 
-let testTimer = null;
-let testMode = false;
-let redirected = false;
+let testTimer=null;
+let testMode=false;
+let redirected=false;
 
-function show(id) {
-  document.getElementById("mainScreen").style.display = "none";
-  document.getElementById("finalScreen").style.display = "none";
-  document.getElementById("redirectScreen").style.display = "none";
-  document.getElementById(id).style.display = "block";
+function show(id){
+ ["mainScreen","finalScreen","redirectScreen"].forEach(x=>{
+  document.getElementById(x).style.display="none";
+ });
+ document.getElementById(id).style.display="block";
 }
 
-function openLive() {
-  window.location.href = liveURL;
+function openLive(){
+ window.location.href=liveURL;
 }
 
-function startTest() {
-  clearInterval(testTimer);
-  testMode = true;
+function startTest(){
+ clearInterval(testTimer);
+ testMode=true;
+ document.body.classList.add("fireworks");
+ show("finalScreen");
+
+ let count=10;
+ document.getElementById("finalNumber").textContent=count;
+
+ testTimer=setInterval(()=>{
+  count--;
+  if(count<=0){
+   clearInterval(testTimer);
+   show("redirectScreen");
+   return;
+  }
+  document.getElementById("finalNumber").textContent=count;
+ },1000);
+}
+
+function backToCountdown(){
+ clearInterval(testTimer);
+ testMode=false;
+ document.body.classList.remove("fireworks");
+ show("mainScreen");
+ update();
+}
+
+function update(){
+ if(testMode||redirected)return;
+
+ const remaining=target-Date.now();
+
+ if(remaining<=0){
+  redirected=true;
+  document.body.classList.add("fireworks");
+  show("redirectScreen");
+  openLive();
+  return;
+ }
+
+ const now=new Date();
+
+ // ภาพพลุช่วง 23:30 ถึงเที่ยงคืน
+ const fireworks =
+  now.getHours()===23 && now.getMinutes()>=30;
+
+ document.body.classList.toggle("fireworks",fireworks);
+
+ if(remaining<=10000){
+  document.body.classList.add("fireworks");
   show("finalScreen");
+  document.getElementById("finalNumber").textContent=
+   Math.ceil(remaining/1000);
+  return;
+ }
 
-  let count = 10;
-  document.getElementById("finalNumber").textContent = count;
+ show("mainScreen");
 
-  testTimer = setInterval(() => {
-    count--;
+ document.getElementById("days").textContent=
+  Math.floor(remaining/86400000);
 
-    if (count <= 0) {
-      clearInterval(testTimer);
-      show("redirectScreen");
-      return;
-    }
+ document.getElementById("hours").textContent=
+  String(Math.floor(remaining/3600000)%24).padStart(2,"0");
 
-    document.getElementById("finalNumber").textContent = count;
-  }, 1000);
+ document.getElementById("minutes").textContent=
+  String(Math.floor(remaining/60000)%60).padStart(2,"0");
+
+ document.getElementById("seconds").textContent=
+  String(Math.floor(remaining/1000)%60).padStart(2,"0");
 }
 
-function backToCountdown() {
-  clearInterval(testTimer);
-  testMode = false;
-  show("mainScreen");
-  update();
-}
-
-function update() {
-  if (testMode || redirected) return;
-
-  const remaining = target - Date.now();
-
-  if (remaining <= 0) {
-    redirected = true;
-    show("redirectScreen");
-    openLive();
-    return;
-  }
-
-  if (remaining <= 10000) {
-    show("finalScreen");
-    document.getElementById("finalNumber").textContent =
-      Math.ceil(remaining / 1000);
-    return;
-  }
-
-  show("mainScreen");
-
-  document.getElementById("days").textContent =
-    Math.floor(remaining / 86400000);
-
-  document.getElementById("hours").textContent =
-    String(Math.floor(remaining / 3600000) % 24).padStart(2, "0");
-
-  document.getElementById("minutes").textContent =
-    String(Math.floor(remaining / 60000) % 60).padStart(2, "0");
-
-  document.getElementById("seconds").textContent =
-    String(Math.floor(remaining / 1000) % 60).padStart(2, "0");
+for(let i=0;i<45;i++){
+ const p=document.createElement("div");
+ p.className="particle";
+ p.style.left=Math.random()*100+"vw";
+ p.style.animationDuration=(5+Math.random()*10)+"s";
+ p.style.animationDelay=(-Math.random()*10)+"s";
+ document.body.appendChild(p);
 }
 
 update();
-setInterval(update, 100);
+setInterval(update,1000);
 </script>
 
 </body>
